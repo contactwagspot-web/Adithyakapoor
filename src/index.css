@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy-950: #2a0409;
+  --color-burgundy-900: #420710;
+  --color-burgundy-800: #5c0c18;
+  --color-burgundy-700: #761221;
+  --color-burgundy-600: #8e1a2b;
+  --color-ivory-50: #ffffff;
+  --color-ivory-100: #fcf9f3;
+  --color-ivory-200: #f5ede0;
+  --color-ivory-300: #ebdec8;
+  --color-gold-200: #fff2c2;
+  --color-gold-300: #e7cb8a;
+  --color-gold-400: #caa04b;
+  --color-gold-500: #a87f2e;
+  --color-ink-900: #240c10;
+  --color-ink-700: #4f2b30;
+  --color-ink-500: #7a565b;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory-100);
+    color: var(--color-ink-900);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-ivory-100);
+    color: var(--color-ink-900);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Safe-area padding utilities for modern mobile browsers */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.opening-viewport {
+  height: 100dvh;
+  min-height: 100svh;
+}
+
+/* Tactile fine-paper & velvet background textures */
+.paper-texture {
+  background-color: var(--color-ivory-100);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(231, 203, 138, 0.14), transparent 46%),
+    radial-gradient(circle at 84% 88%, rgba(92, 12, 24, 0.05), transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+.velvet-texture {
+  background-color: var(--color-burgundy-900);
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(142, 26, 43, 0.55), transparent 62%),
+    radial-gradient(circle at 15% 85%, rgba(42, 4, 9, 0.8), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23v)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* 3D Paper engineering perspective */
+.perspective-stage {
+  perspective: 1600px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Continuous zigzag golden light travel */
+@keyframes zigzag-travel {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes zigzag-trail {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes gold-shimmer-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes warm-breath {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.045);
+  }
+}
+
+.zigzag-head {
+  stroke-dasharray: 120 1080;
+  animation: zigzag-travel var(--zigzag-duration, 7.5s) linear infinite;
+  animation-delay: var(--zigzag-delay, 0s);
+}
+
+.zigzag-glow {
+  stroke-dasharray: 210 990;
+  animation: zigzag-trail var(--zigzag-duration, 7.5s) linear infinite;
+  animation-delay: var(--zigzag-delay, 0s);
+}
+
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 242, 194, 0.22) 45%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(231, 203, 138, 0.16) 55%,
+    transparent 100%
+  );
+  animation: gold-shimmer-sheen 6.8s ease-in-out infinite;
+}
+
+.warm-halo {
+  animation: warm-breath 5.2s ease-in-out infinite;
+}
+
+/* 3D hanging pendant side-to-side pendulum motion */
+@keyframes pendulum-sway-a {
+  0% {
+    transform: translateX(-50%) rotateZ(-7deg) rotateY(-14deg) scale(0.97);
+  }
+  50% {
+    transform: translateX(-50%) rotateZ(7deg) rotateY(14deg) scale(1.03);
+  }
+  100% {
+    transform: translateX(-50%) rotateZ(-7deg) rotateY(-14deg) scale(0.97);
+  }
+}
+
+@keyframes pendulum-sway-b {
+  0% {
+    transform: translateX(-50%) rotateZ(6deg) rotateY(12deg) scale(1.02);
+  }
+  50% {
+    transform: translateX(-50%) rotateZ(-6deg) rotateY(-12deg) scale(0.96);
+  }
+  100% {
+    transform: translateX(-50%) rotateZ(6deg) rotateY(12deg) scale(1.02);
+  }
+}
+
+@keyframes lantern-glow {
+  0%, 100% {
+    opacity: 0.62;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.08);
+  }
+}
+
+.hanging-pendulum-a {
+  animation: pendulum-sway-a var(--pendulum-duration, 6.4s) ease-in-out infinite;
+  animation-delay: var(--pendulum-delay, 0s);
+  will-change: transform;
+}
+
+.hanging-pendulum-b {
+  animation: pendulum-sway-b var(--pendulum-duration, 7.1s) ease-in-out infinite;
+  animation-delay: var(--pendulum-delay, 0s);
+  will-change: transform;
+}
+
+.lantern-halo {
+  animation: lantern-glow 4.2s ease-in-out infinite;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zigzag-head,
+  .zigzag-glow,
+  .card-sheen::after,
+  .warm-halo,
+  .hanging-pendulum-a,
+  .hanging-pendulum-b,
+  .lantern-halo {
+    animation: none !important;
+  }
+}

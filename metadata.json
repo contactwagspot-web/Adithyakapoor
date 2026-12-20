@@ -1,0 +1,6 @@
+{
+  "name": "Aarav & Diya — Luxury Wedding Invitation",
+  "description": "A cinematic interactive wedding invitation for Aarav Sharma and Diya Kapoor featuring a scroll-controlled envelope opening, 3D satin ribbon reveal, scratch-to-reveal invitation, falling rose petals, golden light trails, and complete wedding celebration details.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
